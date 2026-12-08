@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+*.json
+!pyproject.toml
+venv/
+env/
+.DS_Store
+.venv/

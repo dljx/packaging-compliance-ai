@@ -1,0 +1,40 @@
+# LabelCheck AI — Python dependencies
+# Install: pip install -r requirements.txt
+#
+# Vertex AI Reasoning Engine deployment requires:
+#   google-cloud-aiplatform[reasoningengine,langchain]
+# The [reasoningengine] extra includes:
+#   - vertexai.preview.reasoning_engines.ReasoningEngine
+#   - cloudpickle (serialisation of the app class for deployment)
+# The [langchain] extra includes LangChain tool integration helpers.
+
+# ── Core GCP services ─────────────────────────────────────────────────────
+google-cloud-aiplatform[reasoningengine,langchain]>=1.60.0
+google-cloud-vision>=3.7.0
+google-cloud-bigquery>=3.41.0
+google-cloud-storage>=2.18.0
+google-cloud-documentai>=2.24.0
+
+# ── LangChain + Vertex AI LLM ─────────────────────────────────────────────
+langchain-google-vertexai>=3.0.0
+langchain-core>=0.3.0
+
+# ── Pydantic v2 (schemas) ─────────────────────────────────────────────────
+pydantic>=2.0.0,<3.0.0
+
+# ── Resilience ────────────────────────────────────────────────────────────
+tenacity>=9.0.0
+
+# ── PDF / document parsing (compilers + vision_prep) ─────────────────────
+pdfplumber>=0.11.0
+PyMuPDF>=1.24.0          # PDF-to-PNG rasterisation for Vision API (vision_prep.py)
+
+# ── Utility ───────────────────────────────────────────────────────────────
+python-dateutil>=2.9.0
+
+# ── Streamlit dashboard ───────────────────────────────────────────────────────────
+streamlit>=1.35.0
+requests>=2.32.0
+
+# ── Data manipulation (report table) ─────────────────────────────────────────
+pandas>=2.0.0
